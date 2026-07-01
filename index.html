@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>.NET + Azure + Generative AI — Roadmap Tracker</title>
+<meta name="description" content="A self-paced tracker for the .NET Core + Azure + Generative AI learning roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg-raised:#161b22;
+    --bg-card:#0f1520;
+    --line:#232b36;
+    --line-soft:#1b222c;
+    --text:#e6edf3;
+    --text-dim:#8b949e;
+    --text-faint:#5b6472;
+    --dotnet:#8a63ff;
+    --dotnet-dim:#8a63ff33;
+    --azure:#3fb1ff;
+    --done:#3fb950;
+    --done-dim:#3fb95022;
+    --amber:#e3b341;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --sans:'Inter', -apple-system, sans-serif;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 480px at 12% -8%, #8a63ff14, transparent 60%),
+      radial-gradient(900px 500px at 92% 8%, #3fb1ff10, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+  }
+  a{color:var(--azure);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:#0d1117ee;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:920px; margin:0 auto; padding:12px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .brand{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-weight:700; font-size:14px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--done); box-shadow:0 0 8px var(--done);}
+  .topbar-progress{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .ring{width:30px;height:30px;flex-shrink:0;}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:920px; margin:0 auto; padding:52px 20px 28px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--dotnet);
+    letter-spacing:.06em; text-transform:uppercase; margin:0 0 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:'$'; color:var(--text-faint);}
+  h1{
+    font-family:var(--mono); font-weight:800; font-size:clamp(28px,5.4vw,44px);
+    line-height:1.15; margin:0 0 14px; letter-spacing:-.01em;
+  }
+  h1 .accent{color:var(--dotnet);}
+  h1 .accent2{color:var(--azure);}
+  .lede{color:var(--text-dim); font-size:16px; line-height:1.65; max-width:62ch; margin:0 0 28px;}
+
+  .terminal{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin-bottom:30px;
+  }
+  .terminal-head{
+    display:flex; align-items:center; gap:7px; padding:10px 14px;
+    border-bottom:1px solid var(--line); background:#0f151d;
+  }
+  .terminal-head span{width:10px;height:10px;border-radius:50%; background:#30363d;}
+  .terminal-head span:nth-child(1){background:#f85149;}
+  .terminal-head span:nth-child(2){background:#e3b341;}
+  .terminal-head span:nth-child(3){background:#3fb950;}
+  .terminal-head b{margin-left:8px; font-family:var(--mono); font-size:11px; color:var(--text-faint); font-weight:500;}
+  .terminal-body{padding:16px 18px; font-family:var(--mono); font-size:13px; line-height:1.9;}
+  .terminal-body .k{color:var(--text-faint);}
+  .terminal-body .v{color:var(--text);}
+  .terminal-body .bar-row{display:flex; align-items:center; gap:10px; margin-top:6px;}
+  .bar-track{flex:1; height:8px; background:#1b222c; border-radius:5px; overflow:hidden;}
+  .bar-fill{height:100%; background:linear-gradient(90deg,var(--dotnet),var(--azure)); border-radius:5px; transition:width .4s ease;}
+  .bar-pct{font-family:var(--mono); font-size:12px; color:var(--text-dim); min-width:38px; text-align:right;}
+
+  .hero-actions{display:flex; flex-wrap:wrap; gap:10px;}
+  .btn{
+    font-family:var(--mono); font-size:12.5px; font-weight:600; cursor:pointer;
+    border-radius:8px; padding:9px 14px; border:1px solid var(--line);
+    background:var(--bg-raised); color:var(--text); display:inline-flex; align-items:center; gap:7px;
+    transition:border-color .15s, transform .1s;
+  }
+  .btn:hover{border-color:#3d4552;}
+  .btn:active{transform:scale(.97);}
+  .btn.primary{background:var(--dotnet); border-color:var(--dotnet); color:#fff;}
+  .btn.primary:hover{filter:brightness(1.08);}
+  .btn.ghost{background:transparent;}
+
+  /* ---------- pipeline flow strip (signature element) ---------- */
+  .flow{
+    max-width:920px; margin:0 auto 8px; padding:0 20px;
+  }
+  .flow-track{
+    display:flex; align-items:center; gap:0; overflow-x:auto; padding:4px 2px 14px;
+    scrollbar-width:thin;
+  }
+  .flow-node{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:7px;
+    padding:7px 11px; white-space:nowrap; flex-shrink:0;
+  }
+  .flow-arrow{color:var(--text-faint); padding:0 8px; flex-shrink:0; font-size:13px;}
+
+  /* ---------- phases ---------- */
+  .phases{max-width:920px; margin:0 auto; padding:20px 20px 0;}
+  .section-label{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    text-transform:uppercase; letter-spacing:.08em; margin:38px 0 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-label::after{content:''; flex:1; height:1px; background:var(--line);}
+
+  .phase{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius);
+    margin-bottom:14px; overflow:hidden;
+  }
+  .phase[data-done="true"]{border-color:var(--done-dim); box-shadow: inset 0 0 0 1px #3fb95015;}
+  .phase-head{
+    display:flex; align-items:center; gap:14px; padding:16px 18px; cursor:pointer;
+    user-select:none;
+  }
+  .phase-num{
+    font-family:var(--mono); font-weight:700; font-size:13px; color:var(--dotnet);
+    background:var(--dotnet-dim); border:1px solid #8a63ff33; border-radius:6px;
+    width:36px; height:36px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .phase[data-done="true"] .phase-num{color:var(--done); background:var(--done-dim); border-color:#3fb95044;}
+  .phase-titles{flex:1; min-width:0;}
+  .phase-titles h3{margin:0; font-size:16px; font-weight:700; font-family:var(--sans); display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
+  .duration-badge{
+    font-family:var(--mono); font-size:10.5px; font-weight:600; color:var(--text-dim);
+    background:var(--bg-raised); border:1px solid var(--line); padding:2px 8px; border-radius:20px;
+  }
+  .phase-sub{margin:3px 0 0; font-size:12.5px; color:var(--text-faint); font-family:var(--mono);}
+  .phase-meta{display:flex; align-items:center; gap:12px; flex-shrink:0;}
+  .phase-count{font-family:var(--mono); font-size:12px; color:var(--text-dim); white-space:nowrap;}
+  .phase-ring{width:34px; height:34px; flex-shrink:0;}
+  .chevron{color:var(--text-faint); transition:transform .2s; flex-shrink:0;}
+  .phase[data-open="true"] .chevron{transform:rotate(90deg);}
+
+  .phase-body{
+    max-height:0; overflow:hidden; transition:max-height .28s ease;
+    border-top:1px solid transparent;
+  }
+  .phase[data-open="true"] .phase-body{border-top:1px solid var(--line);}
+  .phase-body-inner{padding:18px;}
+
+  .group{margin-bottom:18px;}
+  .group:last-child{margin-bottom:0;}
+  .group-title{
+    font-family:var(--mono); font-size:11px; color:var(--text-faint);
+    text-transform:uppercase; letter-spacing:.07em; margin:0 0 9px;
+  }
+  .item{
+    display:flex; align-items:flex-start; gap:10px; padding:8px 9px;
+    border-radius:7px; cursor:pointer; transition:background .12s;
+  }
+  .item:hover{background:var(--bg-raised);}
+  .box{
+    width:19px; height:19px; border-radius:5px; border:1.5px solid #3d4552;
+    flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center;
+    transition:all .15s; background:transparent;
+  }
+  .box svg{opacity:0; transform:scale(.5); transition:all .15s;}
+  .item[data-checked="true"] .box{background:var(--done); border-color:var(--done);}
+  .item[data-checked="true"] .box svg{opacity:1; transform:scale(1);}
+  .item[data-checked="true"] .item-label{color:var(--text-faint); text-decoration:line-through; text-decoration-color:#3d4552;}
+  .item-label{font-size:14px; line-height:1.5; color:var(--text);}
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    background:var(--bg-raised); border:1px solid var(--line); padding:5px 10px; border-radius:6px;
+  }
+  .chip a{color:var(--azure); text-decoration:none;}
+  .chip a:hover{text-decoration:underline;}
+
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .proj-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:8px; padding:11px 13px;
+  }
+  .proj-card .pk{font-family:var(--mono); font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em;}
+  .proj-card .pv{font-size:13.5px; font-weight:600; margin-top:3px;}
+
+  .mini-flow{
+    display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:2px;
+    font-family:var(--mono); font-size:11px;
+  }
+  .mini-flow .n{background:#131a24; border:1px solid var(--line); border-radius:5px; padding:4px 8px; color:var(--text-dim);}
+  .mini-flow .a{color:var(--text-faint);}
+
+  /* ---------- footer ---------- */
+  .footer{max-width:920px; margin:50px auto 0; padding:24px 20px 0; border-top:1px solid var(--line);}
+  .footer-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-top:20px;}
+  .footer p{color:var(--text-faint); font-size:12.5px; font-family:var(--mono); line-height:1.7; max-width:60ch; margin:0;}
+  .footer-links{display:flex; gap:16px; font-family:var(--mono); font-size:12px;}
+
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--bg-raised); border:1px solid var(--line); color:var(--text);
+    font-family:var(--mono); font-size:13px; padding:11px 18px; border-radius:8px;
+    box-shadow:0 8px 30px #000a; opacity:0; pointer-events:none; transition:all .25s ease; z-index:100;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:640px){
+    .hero{padding:36px 16px 20px;}
+    .phases{padding:16px 16px 0;}
+    .flow{padding:0 16px;}
+    .footer{padding:20px 16px 0;}
+    .proj-grid{grid-template-columns:1fr;}
+    .terminal-body{font-size:12px;}
+    .phase-head{padding:14px;}
+    .phase-body-inner{padding:14px;}
+    .phase-titles h3{font-size:14.5px;}
+    .phase-count{display:none;}
+    .topbar-inner{padding:10px 16px;}
+    h1{font-size:26px;}
+    .btn{padding:10px 13px; font-size:12px;}
+    .footer-row{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot" id="topDot"></span> roadmap.tracker</div>
+    <div class="topbar-progress">
+      <svg class="ring" viewBox="0 0 36 36" id="topRing">
+        <circle cx="18" cy="18" r="15.5" fill="none" stroke="#1b222c" stroke-width="3"></circle>
+        <circle cx="18" cy="18" r="15.5" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="97.4" stroke-dashoffset="97.4" id="topRingFill" transform="rotate(-90 18 18)"></circle>
+      </svg>
+      <span id="topPctText">0%</span>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <p class="eyebrow">git checkout -b learning/genai</p>
+  <h1><span class="accent">.NET</span> + <span class="accent2">Azure</span> + Generative AI</h1>
+  <p class="lede">
+    A self-paced roadmap from LLM fundamentals to production agentic systems on Azure —
+    built for engineers who ship in C#. Tick topics off as you go; your progress is saved
+    automatically in this browser, no account needed.
+  </p>
+
+  <div class="terminal">
+    <div class="terminal-head"><span></span><span></span><span></span><b>progress.log</b></div>
+    <div class="terminal-body">
+      <div><span class="k">phases</span> <span class="v" id="statPhases">0 / 8 complete</span></div>
+      <div><span class="k">topics </span> <span class="v" id="statTopics">0 / 0 checked</span></div>
+      <div><span class="k">status </span> <span class="v" id="statStatus">not started — run your first phase ↓</span></div>
+      <div class="bar-row">
+        <span class="k">overall</span>
+        <div class="bar-track"><div class="bar-fill" id="heroBar" style="width:0%"></div></div>
+        <span class="bar-pct" id="heroPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <button class="btn primary" id="expandAllBtn">▸ Expand all phases</button>
+    <button class="btn" id="shareBtn">⇪ Copy progress for LinkedIn</button>
+    <button class="btn ghost" id="exportBtn">↓ Export JSON</button>
+    <button class="btn ghost" id="resetBtn">⟲ Reset progress</button>
+  </div>
+</div>
+
+<div class="flow">
+  <div class="flow-track" id="flowTrack"></div>
+</div>
+
+<div class="phases" id="phasesRoot"></div>
+
+<div class="footer">
+  <div class="footer-row">
+    <p>
+      Progress is stored locally in <b>your</b> browser (localStorage) — nothing is sent to a server,
+      and no one else can see or reset it. Use "Export JSON" to back it up or move it to another device.
+    </p>
+    <div class="footer-links">
+      <a href="#" id="footerExport">export</a>
+      <a href="#" id="footerReset">reset</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<input type="file" id="importFile" accept="application/json" style="display:none">
+
+<script>
+const STORAGE_KEY = 'dotnetGenAiRoadmap_v1';
+
+const DATA = [
+  {
+    id:'p1', title:'AI Fundamentals', duration:'2 weeks',
+    sub:'The vocabulary you need before touching a single API',
+    learn:['LLMs','Tokens','Embeddings','Context Window','Temperature','Prompt Engineering'],
+    resources:[
+      {label:'platform.openai.com', href:'https://platform.openai.com'},
+      {label:'learn.microsoft.com', href:'https://learn.microsoft.com'}
+    ]
+  },
+  {
+    id:'p2', title:'OpenAI APIs with C#', duration:'2 weeks',
+    sub:'Wire the model into your first C# app',
+    learn:['API keys','Chat Completion','Streaming','Function Calling','JSON output'],
+    packages:['Azure.AI.OpenAI','Microsoft.Extensions.AI'],
+    projects:['AI Chatbot','Content Generator']
+  },
+  {
+    id:'p3', title:'Vector Databases & Embeddings', duration:'2 weeks',
+    sub:'Teach your app to search by meaning, not keywords',
+    learn:['Embeddings','Semantic Search','Similarity Search'],
+    databases:['Azure AI Search','Cosmos DB Vector Search'],
+    projects:['PDF Question Answering','Resume Search System']
+  },
+  {
+    id:'p4', title:'RAG Architecture', duration:'3 weeks',
+    sub:'Ground the model in your own documents',
+    learn:['Chunking','Indexing','Retrieval','Re-ranking'],
+    flow:['PDF','Chunks','Embeddings','Vector DB','Retriever','GPT','Answer'],
+    projects:['Company Knowledge Assistant','Policy Document Chatbot']
+  },
+  {
+    id:'p5', title:'Semantic Kernel', duration:'2 weeks',
+    sub:'Move from raw API calls to orchestrated AI apps',
+    learn:['Plugins','Memory','Planner','Agents'],
+    resources:[{label:'learn.microsoft.com', href:'https://learn.microsoft.com'}],
+    projects:['Travel Planner','Email Assistant']
+  },
+  {
+    id:'p6', title:'Agentic AI', duration:'3 weeks',
+    sub:'Multiple tools, multiple agents, one goal',
+    learn:['MCP','Multi-agent systems','Tool Calling','Memory'],
+    frameworks:['Semantic Kernel','AutoGen'],
+    projects:['Customer Support Agent','Invoice Processing Agent']
+  },
+  {
+    id:'p7', title:'Azure AI Services', duration:'ongoing',
+    sub:'Take it from your machine to production',
+    learn:['Azure OpenAI','Azure AI Search','Blob Storage','Key Vault','Cosmos DB','App Insights'],
+    deploy:['App Service','Container Apps']
+  },
+  {
+    id:'p8', title:'Build Portfolio Projects', duration:'ongoing',
+    sub:'Ship five things you can put in front of a recruiter',
+    projects:['HR Resume Screener','Meeting Summarizer','AI Medical Assistant','PDF Chatbot','Email Generator']
+  }
+];
+
+// ---------- state ----------
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+function saveState(state){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ showToast('Could not save — storage unavailable'); }
+}
+let state = loadState();
+
+// ---------- build topic id list per phase ----------
+function topicIdsFor(phase){
+  const ids = [];
+  (phase.learn||[]).forEach((t,i)=>ids.push(phase.id+'-learn-'+i));
+  (phase.projects||[]).forEach((t,i)=>ids.push(phase.id+'-proj-'+i));
+  return ids;
+}
+
+// ---------- render flow strip ----------
+const flowTrack = document.getElementById('flowTrack');
+DATA.forEach((p,i)=>{
+  const node = document.createElement('div');
+  node.className='flow-node';
+  node.textContent = p.title;
+  flowTrack.appendChild(node);
+  if(i < DATA.length-1){
+    const arrow = document.createElement('span');
+    arrow.className='flow-arrow';
+    arrow.textContent='→';
+    flowTrack.appendChild(arrow);
+  }
+});
+
+// ---------- render phases ----------
+const root = document.getElementById('phasesRoot');
+
+function ringSvg(pct, size, cls){
+  const r = (size/2) - 3;
+  const c = 2*Math.PI*r;
+  const off = c - (pct/100)*c;
+  return `<svg class="${cls}" viewBox="0 0 ${size} ${size}">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#1b222c" stroke-width="3"></circle>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${pct===100?'#3fb950':'#8a63ff'}" stroke-width="3"
+      stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"
+      transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .3s ease"></circle>
+  </svg>`;
+}
+
+function checkIcon(){
+  return `<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M13.5 4L6 11.5L2.5 8" stroke="#0d1117" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function buildItem(id, label){
+  const checked = !!state[id];
+  return `<div class="item" data-id="${id}" data-checked="${checked}">
+    <div class="box">${checkIcon()}</div>
+    <div class="item-label">${label}</div>
+  </div>`;
+}
+
+function buildChips(list){
+  return `<div class="chip-row">${list.map(c=>`<div class="chip">${c}</div>`).join('')}</div>`;
+}
+
+function buildResourceChips(list){
+  return `<div class="chip-row">${list.map(r=>`<div class="chip"><a href="${r.href}" target="_blank" rel="noopener">${r.label} ↗</a></div>`).join('')}</div>`;
+}
+
+function buildProjectGrid(list){
+  return `<div class="proj-grid">${list.map((p,i)=>`
+    <div class="proj-card"><div class="pk">Example ${i+1}</div><div class="pv">${p}</div></div>
+  `).join('')}</div>`;
+}
+
+function phaseProgress(phase){
+  const ids = topicIdsFor(phase);
+  if(ids.length===0) return 100; // phases with no checkable items (rare) count as n/a, handled separately
+  const done = ids.filter(id=>state[id]).length;
+  return Math.round((done/ids.length)*100);
+}
+
+DATA.forEach((phase, idx)=>{
+  const ids = topicIdsFor(phase);
+  const pct = ids.length ? Math.round((ids.filter(id=>state[id]).length/ids.length)*100) : 0;
+  const isDone = ids.length>0 && pct===100;
+
+  const el = document.createElement('div');
+  el.className='phase';
+  el.dataset.done = isDone;
+  el.dataset.open = 'false';
+  el.dataset.phase = phase.id;
+
+  let bodyInner = '';
+
+  if(phase.learn){
+    bodyInner += `<div class="group"><div class="group-title">Learn</div>
+      ${phase.learn.map((t,i)=>buildItem(phase.id+'-learn-'+i, t)).join('')}
+    </div>`;
+  }
+
+  if(phase.flow){
+    bodyInner += `<div class="group"><div class="group-title">RAG Flow</div>
+      <div class="mini-flow">${phase.flow.map((n,i)=>
+        `<span class="n">${n}</span>${i<phase.flow.length-1?'<span class="a">→</span>':''}`
+      ).join('')}</div>
+    </div>`;
+  }
+
+  if(phase.resources){
+    bodyInner += `<div class="group"><div class="group-title">Resources</div>${buildResourceChips(phase.resources)}</div>`;
+  }
+  if(phase.packages){
+    bodyInner += `<div class="group"><div class="group-title">Packages (C#)</div>${buildChips(phase.packages)}</div>`;
+  }
+  if(phase.databases){
+    bodyInner += `<div class="group"><div class="group-title">Databases</div>${buildChips(phase.databases)}</div>`;
+  }
+  if(phase.frameworks){
+    bodyInner += `<div class="group"><div class="group-title">Frameworks</div>${buildChips(phase.frameworks)}</div>`;
+  }
+  if(phase.deploy){
+    bodyInner += `<div class="group"><div class="group-title">Deploy using</div>${buildChips(phase.deploy)}</div>`;
+  }
+  if(phase.projects){
+    bodyInner += `<div class="group"><div class="group-title">Projects</div>${buildProjectGrid(phase.projects)}</div>`;
+  }
+
+  el.innerHTML = `
+    <div class="phase-head">
+      <div class="phase-num">${String(idx+1).padStart(2,'0')}</div>
+      <div class="phase-titles">
+        <h3>${phase.title} <span class="duration-badge">${phase.duration}</span></h3>
+        <p class="phase-sub">${phase.sub}</p>
+      </div>
+      <div class="phase-meta">
+        <span class="phase-count">${ids.filter(id=>state[id]).length}/${ids.length}</span>
+        ${ringSvg(pct, 34, 'phase-ring')}
+        <span class="chevron">›</span>
+      </div>
+    </div>
+    <div class="phase-body"><div class="phase-body-inner">${bodyInner}</div></div>
+  `;
+
+  root.appendChild(el);
+});
+
+// ---------- interactions ----------
+root.addEventListener('click', (e)=>{
+  const item = e.target.closest('.item');
+  if(item){
+    const id = item.dataset.id;
+    state[id] = !state[id];
+    saveState(state);
+    item.dataset.checked = state[id];
+    refreshPhase(item.closest('.phase'));
+    refreshGlobal();
+    return;
+  }
+  const head = e.target.closest('.phase-head');
+  if(head){
+    const phaseEl = head.closest('.phase');
+    phaseEl.dataset.open = phaseEl.dataset.open === 'true' ? 'false' : 'true';
+    syncBodyHeight(phaseEl);
+  }
+});
+
+function syncBodyHeight(phaseEl){
+  const body = phaseEl.querySelector('.phase-body');
+  if(phaseEl.dataset.open === 'true'){
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }else{
+    body.style.maxHeight = '0px';
+  }
+}
+
+function refreshPhase(phaseEl){
+  const phaseId = phaseEl.dataset.phase;
+  const phase = DATA.find(p=>p.id===phaseId);
+  const ids = topicIdsFor(phase);
+  const done = ids.filter(id=>state[id]).length;
+  const pct = ids.length ? Math.round((done/ids.length)*100) : 0;
+  phaseEl.dataset.done = ids.length>0 && pct===100;
+  const countEl = phaseEl.querySelector('.phase-count');
+  if(countEl) countEl.textContent = `${done}/${ids.length}`;
+  const ringWrap = phaseEl.querySelector('.phase-ring');
+  if(ringWrap) ringWrap.outerHTML = ringSvg(pct, 34, 'phase-ring');
+  // resize if open
+  if(phaseEl.dataset.open === 'true') syncBodyHeight(phaseEl);
+}
+
+function allTopicIds(){
+  return DATA.flatMap(topicIdsFor);
+}
+
+function refreshGlobal(){
+  const ids = allTopicIds();
+  const done = ids.filter(id=>state[id]).length;
+  const pct = ids.length ? Math.round((done/ids.length)*100) : 0;
+  const phasesDone = DATA.filter(p=>{
+    const pids = topicIdsFor(p);
+    return pids.length>0 && pids.every(id=>state[id]);
+  }).length;
+
+  document.getElementById('statPhases').textContent = `${phasesDone} / ${DATA.length} complete`;
+  document.getElementById('statTopics').textContent = `${done} / ${ids.length} checked`;
+  document.getElementById('heroBar').style.width = pct+'%';
+  document.getElementById('heroPct').textContent = pct+'%';
+  document.getElementById('topPctText').textContent = pct+'%';
+
+  const statusEl = document.getElementById('statStatus');
+  if(pct===0) statusEl.textContent = 'not started — run your first phase ↓';
+  else if(pct===100) statusEl.textContent = 'roadmap complete — ship something 🚀';
+  else statusEl.textContent = `in progress — ${100-pct}% remaining`;
+
+  const c = 2*Math.PI*15.5;
+  const off = c - (pct/100)*c;
+  document.getElementById('topRingFill').setAttribute('stroke-dasharray', c.toFixed(2));
+  document.getElementById('topRingFill').setAttribute('stroke-dashoffset', off.toFixed(2));
+}
+
+// ---------- expand all ----------
+let allExpanded = false;
+document.getElementById('expandAllBtn').addEventListener('click', (e)=>{
+  allExpanded = !allExpanded;
+  document.querySelectorAll('.phase').forEach(p=>{
+    p.dataset.open = allExpanded ? 'true' : 'false';
+    syncBodyHeight(p);
+  });
+  e.target.textContent = allExpanded ? '▾ Collapse all phases' : '▸ Expand all phases';
+});
+
+// ---------- toast ----------
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+// ---------- share for linkedin ----------
+document.getElementById('shareBtn').addEventListener('click', ()=>{
+  const ids = allTopicIds();
+  const done = ids.filter(id=>state[id]).length;
+  const pct = ids.length ? Math.round((done/ids.length)*100) : 0;
+  const phasesDone = DATA.filter(p=>{
+    const pids = topicIdsFor(p);
+    return pids.length>0 && pids.every(id=>state[id]);
+  }).length;
+  const currentPhase = DATA.find(p=>{
+    const pids = topicIdsFor(p);
+    return pids.length>0 && !pids.every(id=>state[id]);
+  });
+
+  let text = `📍 ${pct}% through the .NET + Azure + Generative AI roadmap\n`;
+  text += `✅ ${phasesDone}/${DATA.length} phases complete, ${done}/${ids.length} topics checked off\n`;
+  if(currentPhase) text += `🔧 Currently on: ${currentPhase.title}\n`;
+  text += `\n#dotnet #azure #generativeai #genai #csharp`;
+
+  navigator.clipboard.writeText(text).then(()=>{
+    showToast('Copied — paste it into your LinkedIn post');
+  }).catch(()=>{
+    showToast('Could not copy — select and copy manually');
+  });
+});
+
+// ---------- export / import ----------
+function exportJson(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'roadmap-progress.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Progress exported');
+}
+document.getElementById('exportBtn').addEventListener('click', exportJson);
+document.getElementById('footerExport').addEventListener('click', (e)=>{e.preventDefault(); exportJson();});
+
+function resetProgress(){
+  if(confirm('Reset all checked topics? This cannot be undone.')){
+    state = {};
+    saveState(state);
+    document.querySelectorAll('.item').forEach(i=>i.dataset.checked='false');
+    document.querySelectorAll('.phase').forEach(refreshPhase);
+    refreshGlobal();
+    showToast('Progress reset');
+  }
+}
+document.getElementById('resetBtn').addEventListener('click', resetProgress);
+document.getElementById('footerReset').addEventListener('click', (e)=>{e.preventDefault(); resetProgress();});
+
+// ---------- init ----------
+refreshGlobal();
+</script>
+</body>
+</html>
